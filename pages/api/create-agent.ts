@@ -15,6 +15,7 @@ interface CreateAgentRequest {
   description: string;
   category: string;
   pythonCode: string;
+  envFile?: string;
   embeddedWalletAddress?: string;
   userId?: string;
 }
@@ -146,13 +147,11 @@ async function combineCodeWithChatGPT(
   }
 }
 
-async function uploadCode(address: string, pythonCode: string) {
+async function uploadCode(address: string, pythonCode: string, envFile?: string) {
   // Combine initial code with user code using ChatGPT
-  const combinedCode = await combineCodeWithChatGPT(
-    pythonInitialCode,
-    pythonCode
-  );
-
+  // const combinedCode = await combineCodeWithChatGPT(pythonInitialCode, pythonCode);
+  const combinedCode = pythonCode;
+  
   const files = [
     {
       language: "python",
@@ -160,6 +159,15 @@ async function uploadCode(address: string, pythonCode: string) {
       value: combinedCode.trim(),
     },
   ];
+
+  // Add environment file if provided
+  if (envFile && envFile.trim()) {
+    files.push({
+      language: "text",
+      name: ".env",
+      value: envFile.trim(),
+    });
+  }
   console.log(
     "Uploading files:",
     files.map((f) => ({
@@ -252,7 +260,8 @@ async function saveAgentToDatabase(
   category: string,
   pythonCode: string,
   embeddedWalletAddress?: string,
-  userId?: string
+  userId?: string,
+  envFile?: string
 ): Promise<string> {
   const ensPreFix = agentData.name.toLowerCase().replace(/ /g, "-");
   const agentInsert: TablesInsert<"agents"> = {
@@ -274,6 +283,7 @@ async function saveAgentToDatabase(
     // Store the Python code in personality field as JSON
     personality: {
       pythonCode: pythonCode,
+      envFile: envFile || null,
       readme: agentData.readme,
       network: agentData.network,
     },
@@ -314,6 +324,7 @@ export default async function handler(
       description,
       category,
       pythonCode,
+      envFile,
       embeddedWalletAddress,
       userId,
     }: CreateAgentRequest = req.body;
@@ -327,12 +338,12 @@ export default async function handler(
     }
 
     // Validate Python code contains basic uAgents structure
-    // if (!pythonCode.includes("uagents") && !pythonCode.includes("Agent")) {
-    //   return res.status(400).json({
-    //     error:
-    //       "Python code should use the uAgents framework and create an Agent instance",
-    //   });
-    // }
+    if (!pythonCode.includes("uagents") && !pythonCode.includes("Agent")) {
+      return res.status(400).json({
+        error:
+          "Python code should use the uAgents framework and create an Agent instance",
+      });
+    }
 
     // Step 1: Create the agent
     const agent = await createAgent(name, description);
@@ -340,7 +351,7 @@ export default async function handler(
     console.log("Created agent with address:", address);
 
     // Step 2: Upload code
-    const { digest } = await uploadCode(address, pythonCode);
+    const { digest } = await uploadCode(address, pythonCode, envFile);
     console.log("Code uploaded with digest:", digest);
 
     // Step 3: Start the agent (with no_cache to ensure fresh start)
@@ -380,7 +391,8 @@ export default async function handler(
         category,
         pythonCode,
         embeddedWalletAddress,
-        userId
+        userId,
+        envFile
       );
       console.log("Agent saved to database with ID:", savedAgentId);
     } catch (dbError) {

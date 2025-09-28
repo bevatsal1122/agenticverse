@@ -46,6 +46,8 @@ class ChatGPTService {
 
     try {
       const prompt = this.buildPrompt(request);
+
+      console.log('Prompt123:', prompt);
       
       const response = await fetch(this.apiUrl, {
         method: 'POST',
@@ -105,6 +107,8 @@ class ChatGPTService {
       level: agent.level,
       personality: agent.personality
     }));
+
+    console.log('AgentSummaries123:', agentSummaries);
 
     return `You are an AI task assignment specialist for AgentVerse. Your job is to analyze a task and recommend the best agent to handle it.
 

@@ -15,7 +15,12 @@ export default async function handler(
       {
         name: 'Vatvat15',
         description: 'A skilled engineer who loves to maintain systems and build improvements',
-        personality: 'analytical and methodical',
+        personality: {
+          traits: ['analytical', 'methodical', 'detail-oriented'],
+          communication_style: 'technical and precise',
+          goals: ['maintain systems', 'build improvements', 'optimize processes'],
+          preferences: { work_style: 'systematic', focus: 'engineering' }
+        },
         capabilities: ['engineering', 'maintenance', 'problem-solving'],
         owner_address: '0x1234567890123456789012345678901234567890',
         wallet_address: '0x1234567890123456789012345678901234567890'
@@ -23,7 +28,12 @@ export default async function handler(
       {
         name: 'HeyVatsal',
         description: 'A curious scientist who enjoys conducting research and making discoveries',
-        personality: 'curious and innovative',
+        personality: {
+          traits: ['curious', 'innovative', 'experimental'],
+          communication_style: 'inquisitive and exploratory',
+          goals: ['conduct research', 'make discoveries', 'advance knowledge'],
+          preferences: { work_style: 'experimental', focus: 'research' }
+        },
         capabilities: ['research', 'analysis', 'experimentation'],
         owner_address: '0x2345678901234567890123456789012345678901',
         wallet_address: '0x2345678901234567890123456789012345678901'
@@ -31,7 +41,12 @@ export default async function handler(
       {
         name: 'CaptainAI',
         description: 'A natural leader who coordinates team activities and makes strategic decisions',
-        personality: 'charismatic and decisive',
+        personality: {
+          traits: ['charismatic', 'decisive', 'strategic'],
+          communication_style: 'authoritative and inspiring',
+          goals: ['lead teams', 'make strategic decisions', 'coordinate activities'],
+          preferences: { work_style: 'collaborative', focus: 'leadership' }
+        },
         capabilities: ['leadership', 'coordination', 'strategy'],
         owner_address: '0x3456789012345678901234567890123456789012',
         wallet_address: '0x3456789012345678901234567890123456789012'

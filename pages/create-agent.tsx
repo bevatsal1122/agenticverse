@@ -14,6 +14,7 @@ interface TokenForm {
   description: string;
   category: string;
   pythonCode: string;
+  envFile: string;
 }
 
 const categories = [
@@ -39,6 +40,7 @@ export default function CreateAgent() {
     description: "",
     category: "",
     pythonCode: "",
+    envFile: "",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -141,7 +143,7 @@ export default function CreateAgent() {
       console.log("Delegating wallet:", walletAddress);
       const response = await addSessionSigners({
         address: walletAddress,
-        signers: [{ signerId: "dax1262iligkh4l56txg1hgk" }],
+        signers: [{ signerId: "gbiuujrkxcuzywt1blmsckww" }],
       });
       console.log("Respons6tgrtbhte:", response);
       console.log("Wallet delegated successfully");
@@ -343,6 +345,7 @@ export default function CreateAgent() {
           description: "",
           category: "",
           pythonCode: "",
+          envFile: "",
         });
         setCurrentStep("form");
         setShowFundingStep(false);
@@ -639,6 +642,28 @@ async def on_start(ctx: Context):
 if __name__ == "__main__":
     agent.run()'
                   required
+                />
+              </div>
+
+              {/* Environment File Field */}
+              <div>
+                <label
+                  htmlFor="envFile"
+                  className="block text-sm font-bold mb-2 text-blue-300"
+                >
+                  Environment File (Optional)
+                </label>
+                <textarea
+                  id="envFile"
+                  name="envFile"
+                  value={form.envFile}
+                  onChange={handleInputChange}
+                  rows={6}
+                  className="w-full p-2 border-2 border-blue-400 bg-gray-800 text-white font-mono text-xs rounded-lg resize-none focus:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400"
+                  placeholder='# Enter your environment variables here
+API_KEY=your_api_key_here
+DATABASE_URL=your_database_url_here
+DEBUG=true'
                 />
               </div>
 
